@@ -1,4 +1,4 @@
-# Bitácora Semana 12 - Equipo SMAIRT
+# Bitácora Semana 12 - Equipo SMARTAIR
 
 **Desafío 06 – Sostenibilidad | Monitoreo y gestión de calidad del aire en Lab881**
 
