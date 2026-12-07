@@ -1,6 +1,6 @@
 ## MINUTA DE LA 1.ª REUNIÓN
 
-## Equipo SMAIRT
+## Equipo SMARTAIR
 
 Desafío 06 – Sostenibilidad | Monitoreo y gestión de calidad del aire en Lab881
 
