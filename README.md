@@ -1,4 +1,4 @@
-# Bitácora Semana 13 - Equipo SMAIRT
+# Bitácora Semana 13 - Equipo SMARTAIR
 
 **Desafío 06 – Sostenibilidad | Monitoreo y gestión de calidad del aire en Lab881**  
 *Proyecto Capstone Intermedio 2026 · Universidad Mayor*  
