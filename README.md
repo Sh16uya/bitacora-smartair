@@ -1,4 +1,5 @@
-# Bitácora Semana 2 - Equipo SMAIRT
+# Bitácora Semana 2 - Equipo SMARTAIR
+
 
 Bienvenido a la bitácora de la segunda semana del proyecto sobre la telemetría de sensores para calidad del aire, correspondiente al Desafío 06: Monitoreo y gestión de calidad del aire en Lab881. A continuación, presentamos nuestra **Ficha de Desafío**, el documento que consolida toda la información que hemos reunido para entender a profundidad el contexto y los usuarios antes de desarrollar nuestro prototipo.
 
