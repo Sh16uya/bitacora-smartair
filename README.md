@@ -1,62 +1,104 @@
-# SMARTAIR: Sistema de Monitoreo Inteligente de Calidad del Aire en Lab881
+# Bitácora Semana 14 - Equipo SMARTAIR
 
-**Proyecto Capstone Intermedio 2026** · Universidad Mayor  
-**Desafío 06 – Sostenibilidad:** Monitoreo y gestión de calidad del aire en Lab881  
-**Contraparte:** Municipalidad de Providencia / Hub Providencia · Lab881  
+**Desafío 06 – Sostenibilidad | Monitoreo y gestión de calidad del aire en Lab881**
 
----
+*Proyecto Capstone Intermedio 2026 · Universidad Mayor*
 
-## 👥 Equipo SMARTAIR
+*Contraparte: Municipalidad de Providencia / Hub Providencia · Lab881*
 
-Somos un equipo multidisciplinario enfocado en resolver problemáticas reales de sostenibilidad y salud ocupacional mediante soluciones tecnológicas aplicadas:
+#### MINUTA DE LA 14.ª REUNIÓN
 
-* **Matías Campos**
-* **Vanessa Contreras**
-* **Maximiliano Castro**
-* **Renato Bastías**
+| Campo | Detalle | 
+| ----- | ----- | 
+| **Fecha** | 03 / 12 / 2026 | 
+| **Hora** | 14:00 – 16:30 | 
+| **Lugar / modalidad** | Presencial (Feria Capstone – Campus Manuel Montt, Universidad Mayor) | 
+| **Integrantes presentes** | Matías Campos, Vanessa Contreras, Maximiliano Castro, Renato Bastías | 
+| **Integrantes ausentes** | Ninguno | 
+| **Moderador / Secretario** | Matías Campos / Vanessa Contreras | 
 
-### Nuestros Valores y Compromiso
-Trabajamos bajo principios de **Responsabilidad, Respeto, Colaboración, Compromiso y Comunicación**, manteniendo un registro transparente de cada avance técnico, decisión de diseño y validación en terreno.
+## 1. Objetivo de la semana
 
----
+Culminar la depuración técnica del sistema **AIR881** dejando todos sus sensores y actuadores operando de forma estable y sin errores, y presentar el prototipo en vivo junto al póster A0 en la Feria Capstone de la Universidad Mayor, dividiendo al equipo entre la competencia de pitch y la atención en el stand.
 
-## 📌 ¿Qué hacemos en este proyecto?
+## 2. Revisión de compromisos de la semana anterior
 
-El proyecto **AIR881** aborda una problemática crítica en el espacio de fabricación **Lab881 (Hub Providencia)**: durante la operación de la máquina de corte y grabado láser (principalmente con MDF y acrílico), se generan emisiones constantes de **material particulado (PM2.5)** y **compuestos orgánicos volátiles (COV)**. 
+| Tarea | Responsable | Estado | Observaciones | 
+| ----- | ----- | ----- | ----- | 
+| Corrección de errores de código, estabilización de sensores y validación final del PMV | Renato Bastías / Maximiliano Castro | Cumplida | Se resolvieron los fallos de lectura y el sistema operó sin interrupciones durante toda la jornada. | 
+| Impresión del Póster A0 y montaje visual del stand | Vanessa Contreras | Cumplida | Póster vertical (841 × 1189 mm) instalado con señalética clara del proyecto AIR881. | 
+| Representación del equipo en la competencia de Pitch | Vanessa Contreras / Renato Bastías | Cumplida | Exposición del pitch oficial cronometrado frente a la comisión evaluadora de la feria. | 
+| Atención del stand y demostración interactiva del prototipo | Maximiliano Castro / Matías Campos | Cumplida | Explicación técnica, demostración en vivo con potenciómetro/botón y atención a visitantes, docentes y contraparte. | 
 
-Dado que el sistema de extracción actual es insuficiente y los operadores no cuentan con herramientas de medición objetiva, las medidas de ventilación se aplican "a ciegas" (basadas en intuición, olor o humo visible), exponiendo la salud respiratoria del personal.
+## 3. Desarrollo del trabajo
 
-### Nuestra Solución: Sistema AIR881
-Desarrollamos un **Producto Mínimo Viable (PMV)** de monitoreo ambiental continuo y telemetría local que transforma la gestión del taller de un modelo reactivo a uno basado en datos en tiempo real:
+### 3.1 Depuración Final y Estabilización del Prototipo AIR881
 
-`Corte láser` $\rightarrow$ `Sensores (Partículas, Gases, Temp/Hum)` $\rightarrow$ `Procesamiento (ESP32)` $\rightarrow$ `Visualización LCD + Alertas` $\rightarrow$ `Ventilación oportuna`
+Previo a la feria, realizamos la revisión y ajuste definitivo tanto en el cableado como en el firmware (`AIR881_v2.ino`) de la placa ESP32 DevKit V1.
 
-* **Monitoreo continuo:** Captura de variables ambientales y de contaminación en tiempo real.
-* **Visualización local:** Pantalla LCD que entrega lectura clara y permanente a los operadores del taller.
-* **Sistema de alertas tempranas:** Semáforo físico de LEDs (Verde, Amarillo, Rojo) y alarma sonora (*buzzer* con botón de silencio) configurados bajo umbrales de seguridad inspirados en la normativa chilena (**D.S. 594**).
+* **Errores resueltos:**
 
----
+  * Se eliminaron los bloqueos de ejecución mediante temporizadores no bloqueantes (`millis()`), logrando que el botón de silencio (GPIO 32) responda de forma instantánea.
 
-## 🛠️ Arquitectura y Componentes del Prototipo
+  * Se estabilizó la lectura del sensor de gases **MQ-135** (GPIO 35) mediante un filtro de promedio móvil exponencial (EMA) y resistencias de protección de $330\,\Omega$ en serie para adaptar la señal de $5\,\text{V}$ a $3.3\,\text{V}$.
 
-* **Microcontrolador:** ESP32 DevKit V1 con *shield* de expansión.
-* **Sensores Ambientales y de Contaminación:**
-  * **DSM501A:** Detección de material particulado (PM2.5).
-  * **MQ-135:** Indicador de compuestos orgánicos volátiles (COV) y gases.
-  * **DHT11:** Medición de temperatura y humedad relativa.
-* **Trazabilidad:** Módulo reloj en tiempo real **RTC DS3231** para el registro horario de lecturas y eventos.
-* **Interfaz y Actuadores:** Pantalla **LCD 1602 I2C**, semáforo LED (verde, amarillo, rojo), *buzzer* activo y pulsador físico para silenciar alertas.
+  * Se implementó la medición por interrupción (`ISR`) para el sensor de partículas **DSM501A** (GPIO 33), calculando el porcentaje real de ocupación en bajo cada 10 segundos.
 
----
+  * Se alternaron dos vistas cada 3 segundos en la pantalla **LCD 1602 I2C** para visualizar temperatura, humedad (`DHT11`), gases (`MQ-135`), partículas (`DSM501A`), hora exacta (`RTC DS3231`), estado de alarma (`A`/`S`) y nivel de simulación (`SIM`).
 
-## 📂 Estructura del Repositorio
+* **Resultado:** El prototipo quedó funcionando al 100 % a nivel electrónico y de programación, de manera autónoma, estable y sin fallas de comunicación I2C ni falsas alarmas.
 
-* **`/codigo`**: *Sketches* de Arduino (C++) desarrollados para la lectura de sensores, filtrado de señales y lógica de alertas en la ESP32.
-* **`/bitacoras`**: Minutas semanales, registros de avance, diagnósticos y acuerdos del equipo SMAIRT a lo largo del semestre.
-* **`/evidencias`**: Fotografías del montaje físico, pruebas de banco, visitas a terreno en Lab881 y material gráfico (mapas conceptuales, mapa de empatía y póster de feria).
+### 3.2 Participación en la Feria Capstone (Competencia de Pitch y Stand)
 
----
+El jueves 3 de diciembre participamos en la Feria Capstone en el Campus Manuel Montt (Carpa Central / El Castaño), organizando al equipo **SMARTAIR** en dos frentes simultáneos:
 
-## 🎯 Estado Actual y Proyección
+* **Competencia de Pitch (Vanessa Contreras y Renato Bastías):** Fueron los encargados de representar al equipo en el escenario de la competencia de pitch, presentando de manera clara y cronometrada la problemática del "enemigo invisible" en el **Lab881** del Hub Providencia, el funcionamiento del sistema **AIR881**, los resultados de validación obtenidos y las proyecciones hacia la calibración en sesiones reales de corte láser.
 
-El prototipo cuenta con su circuito ensamblado y validado en pruebas de banco, logrando lecturas estables sin bloqueo de ejecución y activación oportuna de alertas. Como proyección futura, el sistema está diseñado para escalar hacia el envío de datos vía WiFi a plataformas en la nube (como ThingSpeak), la incorporación de una carcasa protectora contra polvo de MDF y la calibración formal en terreno junto al equipo del Hub Providencia[cite: 1, 2, 8].
+* **Atención del Stand y Demostración en Vivo (Maximiliano Castro y Matías Campos):** Permanecieron a cargo del stand junto al póster A0 y el prototipo **AIR881** operando de forma continua. Recibieron a evaluadores, docentes, compañeros y visitantes, explicando el rol de cada sensor y permitiendo que los asistentes interactuaran directamente girando el potenciómetro de simulación (rango $0$ a $999$) para comprobar la transición del semáforo LED (verde $\rightarrow$ amarillo $\rightarrow$ rojo), la activación de los buzzers en nivel crítico y el silenciamiento manual mediante el pulsador.
+
+## 4. Validación: Certezas e Incógnitas
+
+**Lo que sabemos (Certezas):**
+
+* El sistema **AIR881** está completamente funcional a nivel técnico y opera de manera continua, estable y sin errores durante jornadas prolongadas de exhibición en vivo.
+
+* La interacción física mediante el potenciómetro de simulación y el botón de silencio resultó intuitiva y efectiva para demostrar la lógica de alertas sin necesidad de generar humo en el recinto universitario.
+
+* La división de roles entre el pitch (Vanessa y Renato) y el stand (Maximiliano y Matías) permitió cubrir ambos frentes de evaluación sin interrumpir la atención al público.
+
+**Aspecto pendiente de mejora (Acabado exterior):**
+
+* A nivel técnico y funcional el dispositivo ya está terminado; únicamente resta incorporar el **acabado estético y la carcasa o encapsulado exterior** (gabinete protector para resguardar la electrónica, los cables y los sensores del polvo en el taller, además de mejorar su presentación visual).
+
+## 5. Avance del prototipo
+
+| Componente | Estado | Detalle | 
+| ----- | ----- | ----- | 
+| **Sensores (DHT11, DSM501A, MQ-135)** | Listo | Operando de forma estable con lectura filtrada y protecciones de voltaje en protoboard/shield. | 
+| **Reloj RTC DS3231** | Listo | Sincronizado y mostrando la hora exacta en tiempo real en la segunda vista del LCD. | 
+| **Pantalla LCD 1602 I2C** | Listo | Visualización alternada cada 3 segundos sin parpadeos ni errores de caracteres. | 
+| **Sistema de alertas e interacción** | Listo | Semáforo LED, buzzers activos, botón de silencio instantáneo y potenciómetro de simulación funcionando perfectamente. | 
+| **Acabado estético / Carcasa exterior** | Pendiente | Electrónica al 100 %; solo falta el diseño e impresión del encapsulado exterior para proteger los componentes y dar terminación estética. | 
+| **Stand y Competencia de Pitch** | Listo | Participación completada exitosamente en la Feria Capstone de la Universidad Mayor. | 
+
+## 6. Riesgos y apoyo requerido
+
+* **Riesgos:** Al no contar aún con una carcasa o encapsulado exterior definitivo, los cables jumper en la protoboard quedan expuestos al polvo y a posibles desconexiones accidentales durante el traslado.
+
+* **Mitigación:** Realizar una revisión de continuidad antes de la presentación final, mantener el respaldo audiovisual (videos y capturas del sistema operando en el stand) y proyectar el diseño de un gabinete o carcasa protectora (por ejemplo, cortada en láser o impresa en 3D).
+
+## 7. Evidencias y anexos
+
+* Fotografías del equipo **SMARTAIR** en el stand de la Feria Capstone (Campus Manuel Montt) y de la participación en la competencia de pitch.
+
+* Prototipo **AIR881** operando en vivo durante la jornada de exhibición.
+
+* Póster oficial `Poster_AIR881_FeriaCapstone.pdf` (formato A0 vertical).
+
+* Código fuente definitivo (`AIR881_v2.ino`) alojado en el repositorio de GitHub.
+
+## 8. Reflexión del equipo
+
+Lograr que el prototipo **AIR881** funcionara sin errores y exhibirlo frente a la comunidad universitaria y evaluadores en la Feria Capstone fue el hito más importante del semestre para el equipo **SMARTAIR**. Comprobamos que toda la parte técnica, electrónica y de programación ya está resuelta y operando de forma confiable, quedando únicamente pendiente el desarrollo de su **carcasa o acabado estético exterior** para darle una presentación final robusta. Asimismo, la efectiva división de roles —con Vanessa Contreras y Renato Bastías defendiendo la propuesta en la competencia de pitch, y Maximiliano Castro junto a Matías Campos liderando la demostración técnica en el stand— nos permitió comunicar con claridad el impacto de nuestra solución para el Lab881, cumpliendo plenamente con nuestro compromiso SMART.
+
+
