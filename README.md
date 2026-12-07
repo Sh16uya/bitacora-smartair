@@ -1,4 +1,4 @@
-# Bitácora Semana 10 - Equipo SMAIRT
+# Bitácora Semana 10 - Equipo SMARTAIR
 
 Desafío 06 – Sostenibilidad | Monitoreo y gestión de calidad del aire en Lab881
 
