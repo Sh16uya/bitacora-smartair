@@ -1,4 +1,4 @@
-# AIR881: Sistema de Monitoreo Inteligente de Calidad del Aire en Lab881
+# SMARTAIR: Sistema de Monitoreo Inteligente de Calidad del Aire en Lab881
 
 **Proyecto Capstone Intermedio 2026** · Universidad Mayor  
 **Desafío 06 – Sostenibilidad:** Monitoreo y gestión de calidad del aire en Lab881  
